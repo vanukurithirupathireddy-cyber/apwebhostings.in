@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>XYZ Clinic | General Physician Near You</title>
+  <meta name="description" content="XYZ Clinic is a modern general physician clinic offering consultations, health checkups and family medicine with personalised care. Book your appointment today.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --primary: #0066cc;
+      --primary-dark: #004c99;
+      --accent: #00b894;
+      --text-dark: #222;
+      --text-light: #666;
+      --bg-soft: #f5f7fb;
+      --border-soft: #e0e6f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      color: var(--text-dark);
+      background: #ffffff;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Top Info Bar */
+    .top-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-left,
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pill-phone {
+      background: #ffffff22;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .pill-emergency {
+      background: #ff4d4f;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Header + Nav */
+    .main-header {
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 4px 10px rgba(0, 102, 204, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      font-size: 14px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+      gap: 40px;
+      align-items: center;
+      padding: 32px 28px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, #e6f3ff 0, #f9fbff 40%, #ffffff 100%);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+      margin-bottom: 40px;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .hero-badges span {
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      padding: 5px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .hero-right-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-doc-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-doc-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-doc-role {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+
+    .hero-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .hero-list li {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .hero-list li::before {
+      content: "✓";
+      color: var(--accent);
+      margin-top: 1px;
+    }
+
+    .hero-helpline {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 13px;
+    }
+
+    .hero-helpline strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+    }
+
+    /* Section headers */
+    .section {
+      margin-bottom: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-light);
+      max-width: 420px;
+    }
+
+    /* Grid cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      padding: 14px 14px 16px;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-light);
+    }
+
+    /* Reviews */
+    .reviews-wrap {
+      display: grid;
+      grid-template-columns: 2.1fr 2.4fr;
+      gap: 18px;
+    }
+
+    .rating-box {
+      border-radius: 16px;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+    }
+
+    .rating-score {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rating-label {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-card {
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      padding: 10px 12px;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .review-name {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .review-date {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .review-text {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Contact / CTA */
+    .contact-section {
+      border-radius: 18px;
+      padding: 22px 18px;
+      background: var(--bg-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 2.3fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .contact-item {
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .contact-form {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      padding: 14px 14px 16px;
+    }
+
+    .contact-form h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      padding: 7px 8px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(0, 102, 204, 0.15);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding: 20px 16px 26px;
+      border-top: 1px solid var(--border-soft);
+      background: #fafbff;
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--text-light);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-light);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .reviews-wrap,
+      .contact-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none; /* simple mobile nav for now */
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 18px 12px 40px;
+      }
+
+      .hero {
+        padding: 20px 16px;
+      }
+
+      .hero-title {
+        font-size: 26px;
+      }
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .top-bar {
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .main-header {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="pill-phone">Clinic Helpline: 1234567890</span>
+      <span>General Physician Consultations</span>
+    </div>
+    <div class="top-bar-right">
+      <span>info@xyz.com</span>
+      <span class="pill-emergency">Same-Day Appointments</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="logo-wrap">
+      <div class="logo-circle">X</div>
+      <div class="brand-text">
+        <div class="brand-title">XYZ Clinic</div>
+        <div class="brand-sub">General Physician | Family Care</div>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#centres">General Physician</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <button class="btn-primary">Book Appointment</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div>
+        <div class="hero-kicker">Welcome to XYZ Clinic</div>
+        <h1 class="hero-title">
+          Trusted <span>General Physician</span> Care for You &amp; Your Family
+        </h1>
+        <p class="hero-sub">
+          XYZ Clinic offers personalised consultations, regular checkups and long-term follow-up
+          for fever, BP, diabetes, infections and everyday health concerns.
+        </p>
+
+        <div class="hero-badges">
+          <span>Experienced General Physician</span>
+          <span>Family & Lifestyle Care</span>
+          <span>Same-Day Appointments</span>
+          <span>Continuous Follow-Up</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary">Book Appointment</button>
+          <button class="btn-ghost">Call 1234567890</button>
+        </div>
+        <p class="hero-note">
+          Call or message to confirm your slot before visiting the clinic.
+        </p>
+      </div>
+
+      <div class="hero-right-card">
+        <div class="hero-doc-tag">General Physician</div>
+        <div class="hero-doc-name">Dr. Sample Name</div>
+        <div class="hero-doc-role">MBBS, General Medicine</div>
+
+        <ul class="hero-list">
+          <li>Consultations for fever, cold, cough, infections and seasonal illnesses.</li>
+          <li>Regular monitoring for BP, diabetes, thyroid and cholesterol.</li>
+          <li>Guidance on lifestyle, diet and long-term health maintenance.</li>
+        </ul>
+
+        <div class="hero-helpline">
+          <strong>Appointment & Consultation Helpline</strong>
+          <div>Call / WhatsApp: 1234567890</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- General Physician Focus -->
+    <section id="centres" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">General Physician Care</div>
+          <h2 class="section-title">First Point of Contact for Everyday Health</h2>
+        </div>
+        <p class="section-sub">
+          A general physician is often the first doctor you meet. At XYZ Clinic, we listen,
+          examine and guide you with clear next steps, referrals and follow-ups when needed.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-label">Acute Illness</div>
+          <div class="card-title">Fever, Infections &amp; Pain</div>
+          <p class="card-text">
+            Evaluation and treatment of fever, viral infections, body pains, headache and fatigue.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">Chronic Conditions</div>
+          <div class="card-title">BP, Diabetes &amp; Thyroid</div>
+          <p class="card-text">
+            Long-term follow-up, prescription adjustments and lifestyle guidance for chronic diseases.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">Family Health</div>
+          <div class="card-title">All Age Groups</div>
+          <p class="card-text">
+            Care for children, adults and seniors with focus on complete family health history.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">Preventive Care</div>
+          <div class="card-title">Checkups &amp; Screening</div>
+          <p class="card-text">
+            Periodic health checkups and screening tests to detect problems at an early stage.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Clinic Services</div>
+          <h2 class="section-title">Consultations, Checkups &amp; Follow-Up</h2>
+        </div>
+        <p class="section-sub">
+          Simple, clear and continuous care – from your first visit to follow-up advice,
+          test review and long-term management.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">Consultations</div>
+          <div class="card-title">In-Clinic Visits</div>
+          <p class="card-text">
+            Detailed consultations with time given to understand your symptoms, reports and concerns.
+          </p>
+          <div class="tag-row">
+            <span class="tag">By prior appointment</span>
+            <span class="tag">Walk-ins if available</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Follow-Up</div>
+          <div class="card-title">Report &amp; Medicine Review</div>
+          <p class="card-text">
+            Follow-up visits to review lab reports, adjust medicines and track improvement.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Chronic care</span>
+            <span class="tag">Long-term support</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Basic Checks</div>
+          <div class="card-title">BP, Sugar &amp; Vitals</div>
+          <p class="card-text">
+            Basic checks during visit to monitor BP, sugar and other vitals as advised by the doctor.
+          </p>
+          <div class="tag-row">
+            <span class="tag">At every visit</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Health Counselling</div>
+          <div class="card-title">Diet &amp; Lifestyle</div>
+          <p class="card-text">
+            Practical guidance on food, routine, sleep and activity suitable for your health condition.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Referrals</div>
+          <div class="card-title">Specialist Opinions</div>
+          <p class="card-text">
+            When required, you will be guided to the right specialist with clear notes and reports.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Tele Advice</div>
+          <div class="card-title">Phone / Online Check</div>
+          <p class="card-text">
+            Limited telephonic / online guidance for follow-up patients as per clinic policy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Patient Feedback</div>
+          <h2 class="section-title">Experiences at XYZ Clinic</h2>
+        </div>
+        <p class="section-sub">
+          Real experiences from patients and families who visited for fever, BP, diabetes,
+          weakness, infections and routine checkups.
+        </p>
+      </div>
+
+      <div class="reviews-wrap">
+        <div class="rating-box">
+          <div class="rating-score">4.8★</div>
+          <div class="rating-label">Average rating on reviews</div>
+          <p style="margin-top:10px; font-size:13px;">
+            Patients appreciate the time given during consultation, clear explanations
+            and simple treatment plans tailored to their daily life.
+          </p>
+        </div>
+
+        <div class="review-list">
+          <div class="review-card">
+            <div class="review-name">Patient A</div>
+            <div class="review-date">2025</div>
+            <div class="review-text">
+              Doctor listened patiently and explained the diagnosis in simple words.
+              Medicines were minimal and effective.
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-name">Patient B</div>
+            <div class="review-date">2025</div>
+            <div class="review-text">
+              I visited for BP and sugar control. Regular follow-ups and lifestyle advice
+              helped me maintain stable reports.
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-name">Patient C</div>
+            <div class="review-date">2025</div>
+            <div class="review-text">
+              Good clinic for family consultations. Doctor is approachable and explains
+              clearly what to do and what to avoid.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Appointment -->
+    <section id="contact" class="section">
+      <div class="contact-section">
+        <div>
+          <div class="section-kicker">Contact & Timings</div>
+          <h2 class="section-title" style="margin-bottom:10px;">Book Your Consultation at XYZ Clinic</h2>
+          <p class="section-sub" style="margin-bottom:14px;">
+            Call, message or share your details below. You will receive confirmation of
+            your appointment as per the available slots.
+          </p>
+
+          <div class="contact-item">
+            <strong>Address</strong>
+            <span>Clinic address line 1, landmark, area, city, PIN code.</span>
+          </div>
+
+          <div class="contact-item">
+            <strong>Phone & WhatsApp</strong>
+            <span>1234567890</span>
+          </div>
+
+          <div class="contact-item">
+            <strong>Clinic Timings</strong>
+            <span>Mon – Sat: 9:00 AM – 1:00 PM & 5:00 PM – 8:00 PM (closed on Sundays)</span>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Request a Call Back</h3>
+          <p style="font-size:12px; color:var(--text-light); margin-bottom:8px;">
+            Share your details and a team member will call you to guide on appointment timings.
+          </p>
+
+          <form>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input id="name" type="text" placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label for="phone">Mobile Number</label>
+                <input id="phone" type="tel" placeholder="1234567890">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dept">Reason for Visit</label>
+                <input id="dept" type="text" placeholder="Eg: Fever, BP check, diabetes review">
+              </div>
+              <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input id="date" type="date">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Symptoms / Notes</label>
+              <textarea id="message" placeholder="Briefly describe your concern"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top:4px;">Submit Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> XYZ Clinic. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#home">Home</a> ·
+        <a href="#services">Services</a> ·
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple script just to show current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

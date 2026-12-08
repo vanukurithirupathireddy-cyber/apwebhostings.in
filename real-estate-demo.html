@@ -1,0 +1,499 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ABC Constructions | Buy & Sell Homes, Plots & Apartments</title>
+  <meta name="description" content="ABC Constructions assists you in buying and selling residential houses, land, apartments and plots with transparent guidance and smooth documentation.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #10b981;
+      --bg-soft: #f3f4f6;
+      --bg-card: #ffffff;
+      --text-dark: #111827;
+      --text-light: #6b7280;
+      --border-soft: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Layout */
+    .wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 60px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .brand-main { font-weight: 700; font-size: 17px; }
+    .brand-sub { font-size: 12px; color: var(--text-light); }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      align-items: center;
+    }
+
+    nav a { position: relative; padding-bottom: 3px; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0%; height: 2px;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+    nav a:hover::after { width: 100%; }
+
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    /* Top strip */
+    .top-strip {
+      background: #0f172a;
+      color: #e5e7eb;
+      font-size: 12px;
+    }
+    .top-strip-inner {
+      max-width: 1120px;
+      margin: auto;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 3fr 2.7fr;
+      gap: 36px;
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero-title span { color: var(--primary); }
+
+    .hero-sub { font-size: 14px; color: var(--text-light); margin-bottom: 16px; }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      background: var(--bg-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .hero-actions { display: flex; gap: 10px; margin-bottom: 10px; }
+    .btn-ghost {
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+
+    .hero-right {
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(145deg, #eef4ff, #ffffff);
+      box-shadow: 0 12px 40px rgba(0,0,0,.06);
+    }
+
+    .mini-card {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .mini-title { font-weight: 600; margin-bottom: 4px; }
+
+    .hero-right-footer {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 10px;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+    .hero-right-footer strong { color: var(--primary-dark); }
+
+    /* Shared section styles */
+    .section { margin-top: 40px; }
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .section-title { font-size: 22px; margin-bottom: 8px; }
+    .section-sub { font-size: 13px; color: var(--text-light); max-width: 420px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      box-shadow: 0 12px 35px rgba(0,0,0,.04);
+    }
+
+    .card-tag { font-size: 11px; text-transform: uppercase; color: var(--text-light); }
+    .card-title { font-weight: 600; margin-bottom: 6px; }
+    .card-text { font-size: 13px; color: var(--text-light); }
+
+    .property-price { margin-top: 10px; font-weight: 700; color: var(--primary-dark); }
+    .property-meta { font-size: 12px; color: var(--text-light); }
+
+    .badge-row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      background: var(--bg-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Contact */
+    .contact-section {
+      margin-top: 40px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--bg-soft);
+      display: grid;
+      grid-template-columns: 2fr 2fr;
+      gap: 20px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .contact-form {
+      padding: 16px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+    }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 8px; }
+    .form-group input, .form-group textarea, .form-group select {
+      border: 1px solid var(--border-soft);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 16px;
+      background: #f9fafb;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- top strip -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>Your trusted property partner.</span>
+      <span>Call / WhatsApp: <strong>1234567899</strong></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">A</div>
+        <div>
+          <div class="brand-main">ABC Constructions</div>
+          <div class="brand-sub">Homes · Plots · Apartments · Sales</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#listings">Listings</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <button class="btn-primary">Enquire</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrapper">
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div>
+        <div class="hero-kicker">Welcome to ABC Constructions</div>
+        <h1 class="hero-title">
+          Find the best <span>homes, plots & apartments</span> with trusted guidance.
+        </h1>
+        <p class="hero-sub">
+          ABC Constructions helps buyers and sellers complete secure and smooth real estate transactions with document verification and transparent pricing.
+        </p>
+
+        <div class="hero-pills">
+          <span class="pill">Independent houses</span>
+          <span class="pill">Residential land</span>
+          <span class="pill">Apartments</span>
+          <span class="pill">Flats</span>
+          <span class="pill">Investment plots</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary">Share Requirement</button>
+          <button class="btn-ghost">View Listings</button>
+        </div>
+        <p class="hero-note">Get shortlisted properties based on your budget and location preference.</p>
+      </div>
+
+      <div class="hero-right">
+        <div class="mini-card">
+          <div class="mini-title">Featured: 3BHK House</div>
+          <div class="mini-meta">Spacious duplex · Parking · Borewell · Good frontage</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">Hot Deal: Residential Plot</div>
+          <div class="mini-meta">Clear title · Ready for construction · Main road access</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">2BHK Apartment</div>
+          <div class="mini-meta">Lift · Gated community · Covered parking</div>
+        </div>
+
+        <div class="hero-right-footer">
+          <strong>Want to sell a property?</strong>
+          <p>We list, promote and coordinate with genuine buyers for smooth closure.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section id="listings" class="section">
+      <div class="section-kicker">Listings</div>
+      <h2 class="section-title">Featured Properties</h2>
+      <p class="section-sub">These are sample listings. Replace them with real properties.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">House</div>
+          <div class="card-title">3 BHK Duplex</div>
+          <p class="card-text">Modern home with modular kitchen, spacious hall, borewell.</p>
+          <div class="property-price">₹ XX,XX,XXX</div>
+          <div class="property-meta">120–150 sq.yd · East/West</div>
+          <div class="badge-row">
+            <span class="badge">Clear title</span>
+            <span class="badge">Negotiable</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Plot</div>
+          <div class="card-title">DTCP Approved Plot</div>
+          <p class="card-text">Wide roads, developed layout, near schools & market.</p>
+          <div class="property-price">₹ X,XXX per sq.yd</div>
+          <div class="property-meta">40–200 sq.yd options</div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Apartment</div>
+          <div class="card-title">2 BHK Flat</div>
+          <p class="card-text">Lift, parking, gated community, 24/7 security.</p>
+          <div class="property-price">₹ XX,XX,XXX</div>
+          <div class="property-meta">XXX sq.ft · Balcony</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="section-kicker">Services</div>
+      <h2 class="section-title">Buyer & Seller Support</h2>
+      <p class="section-sub">We guide you from enquiry to registration.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Buyers</div>
+          <div class="card-title">Property Shortlisting</div>
+          <p class="card-text">Share your requirement. We shortlist, schedule visits, verify documents.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Sellers</div>
+          <div class="card-title">Listing & Marketing</div>
+          <p class="card-text">We promote your property, handle enquiries, bring serious buyers.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Documentation</div>
+          <div class="card-title">Agreement & Registration</div>
+          <p class="card-text">From sale agreement to registration day support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="section-kicker">Contact</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">
+        Call or send your requirement. We will get back within 30 minutes.
+      </p>
+
+      <div class="contact-section">
+        <div>
+          <div class="contact-item">
+            <strong>Phone & WhatsApp</strong>
+            <span>1234567899</span>
+          </div>
+          <div class="contact-item">
+            <strong>Email</strong>
+            <span>info@abcconstructions.com</span>
+          </div>
+          <div class="contact-item">
+            <strong>Office</strong>
+            <span>Your office address, landmark, city, PIN</span>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Request a Call Back</h3>
+
+          <form>
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Full name">
+            </div>
+
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <input type="tel" placeholder="1234567899">
+            </div>
+
+            <div class="form-group">
+              <label>Looking to</label>
+              <select>
+                <option>Buy</option>
+                <option>Sell</option>
+                <option>Rent</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Property Details</label>
+              <textarea placeholder="Budget, location preference, facing, size"></textarea>
+            </div>
+
+            <button class="btn-primary">Submit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div>© <span id="year"></span> ABC Constructions. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
